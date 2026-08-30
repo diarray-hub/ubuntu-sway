@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
+wallpaper="$config_home/ubuntu-rebuild/wallpaper"
+lock_args=(-f)
+
+if [[ -e $wallpaper ]]; then
+    lock_args+=(--image "$wallpaper" --scaling fill)
+fi
+
+exec swaylock "${lock_args[@]}"

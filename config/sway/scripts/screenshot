@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode=${1:-area}
+pictures_dir=$(xdg-user-dir PICTURES 2>/dev/null || true)
+if [[ -z $pictures_dir ]]; then
+    pictures_dir="$HOME/Pictures"
+fi
+screenshot_dir="$pictures_dir/Screenshots"
+mkdir -p "$screenshot_dir"
+
+filename="$screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "$mode" in
+    area)
+        geometry=$(slurp) || exit 0
+        grim -g "$geometry" "$filename"
+        ;;
+    output)
+        grim "$filename"
+        ;;
+    *)
+        printf 'Usage: %s [area|output]\n' "$0" >&2
+        exit 2
+        ;;
+esac
+
+wl-copy --type image/png < "$filename"
+notify-send 'Screenshot saved' "$filename"

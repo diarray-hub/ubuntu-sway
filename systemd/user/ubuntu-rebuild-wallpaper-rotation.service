@@ -1,0 +1,7 @@
+[Unit]
+Description=Advance the Ubuntu Rebuild wallpaper cycle
+ConditionFileIsExecutable=%h/.local/bin/ubuntu-rebuild-set-wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash %h/.local/bin/ubuntu-rebuild-set-wallpaper --next

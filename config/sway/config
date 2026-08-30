@@ -1,0 +1,181 @@
+### Ubuntu Rebuild: functional Sway baseline
+
+set $mod Mod4
+set $left j
+set $down k
+set $up i
+set $right l
+set $term foot
+set $menu fuzzel
+
+set $base #16191d
+set $surface #20242a
+set $border #343a40
+set $text #e3e7e8
+set $muted #8d979a
+set $accent #8faf9f
+set $warning #d5a55b
+set $critical #c96f7b
+
+font pango:Inter 10
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 10
+gaps outer 8
+smart_gaps on
+smart_borders on
+focus_follows_mouse no
+workspace_auto_back_and_forth yes
+
+client.focused          $accent   $accent  $base   $accent $accent
+client.focused_inactive $border   $surface $text   $border $border
+client.unfocused        $border   $base    $muted  $border $border
+client.urgent           $critical $critical $base  $critical $critical
+client.placeholder      $border   $surface $muted  $border $border
+client.background       $base
+
+# Bootstrap selects the solid fallback on a fresh machine. The optional
+# appearance setup switches this to the wallpaper profile. Exactly one output
+# background rule is parsed at startup, avoiding a second output commit.
+include ~/.config/ubuntu-rebuild/sway-background.conf
+
+# bootstrap.sh selects one of the tracked per-machine keyboard profiles here.
+include ~/.config/ubuntu-rebuild/sway-input.conf
+
+input type:touchpad {
+    tap enabled
+    dwt enabled
+    natural_scroll enabled
+}
+
+### Session integration
+exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+exec_always systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+
+exec waybar
+exec mako
+exec nm-applet --indicator
+exec blueman-applet
+exec /usr/libexec/polkit-mate-authentication-agent-1
+exec thunar --daemon
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+exec swayidle -w timeout 600 '$HOME/.config/sway/scripts/lock' timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' timeout 1800 'systemctl suspend' before-sleep '$HOME/.config/sway/scripts/lock'
+
+### Core i3-style workflow
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+b exec ~/.config/sway/scripts/browser
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec ~/.config/sway/scripts/power-menu
+
+floating_modifier $mod normal
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+# Use the physical key immediately right of 0. It is minus on QWERTY and the
+# )/degree key on AZERTY, avoiding the physical number-row workspace bindings.
+bindcode $mod+Shift+20 move scratchpad
+bindcode $mod+20 scratchpad show
+
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+h splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen toggle
+
+bindsym $mod+r mode "resize"
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+### Workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Physical number-row keycodes make these bindings identical on QWERTY and
+# AZERTY. Codes 10 through 19 are the physical 1 through 0 positions.
+bindcode $mod+10 workspace number $ws1
+bindcode $mod+11 workspace number $ws2
+bindcode $mod+12 workspace number $ws3
+bindcode $mod+13 workspace number $ws4
+bindcode $mod+14 workspace number $ws5
+bindcode $mod+15 workspace number $ws6
+bindcode $mod+16 workspace number $ws7
+bindcode $mod+17 workspace number $ws8
+bindcode $mod+18 workspace number $ws9
+bindcode $mod+19 workspace number $ws10
+
+bindcode $mod+Shift+10 move container to workspace number $ws1
+bindcode $mod+Shift+11 move container to workspace number $ws2
+bindcode $mod+Shift+12 move container to workspace number $ws3
+bindcode $mod+Shift+13 move container to workspace number $ws4
+bindcode $mod+Shift+14 move container to workspace number $ws5
+bindcode $mod+Shift+15 move container to workspace number $ws6
+bindcode $mod+Shift+16 move container to workspace number $ws7
+bindcode $mod+Shift+17 move container to workspace number $ws8
+bindcode $mod+Shift+18 move container to workspace number $ws9
+bindcode $mod+Shift+19 move container to workspace number $ws10
+
+### Clipboard and screenshots
+bindsym $mod+Shift+v exec ~/.config/sway/scripts/clipboard-menu
+bindsym Print exec ~/.config/sway/scripts/screenshot area
+bindsym $mod+Print exec ~/.config/sway/scripts/screenshot output
+
+### Laptop controls (available even while locked)
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioStop exec playerctl stop
+
+### Sensible floating windows
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [title="File Operation Progress"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="blueman-manager"] floating enable

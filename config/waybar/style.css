@@ -1,0 +1,90 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Inter", "Font Awesome 6 Free", "FontAwesome", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(22, 25, 29, 0.96);
+    color: #e3e7e8;
+    border-bottom: 1px solid #343a40;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #8d979a;
+    background: transparent;
+}
+
+#workspaces button:hover {
+    color: #e3e7e8;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inherit;
+    text-shadow: inherit;
+}
+
+#workspaces button.focused {
+    color: #8faf9f;
+    box-shadow: inset 0 -2px #8faf9f;
+}
+
+#workspaces button.urgent {
+    color: #16191d;
+    background: #c96f7b;
+}
+
+#mode,
+#clock,
+#idle_inhibitor,
+#pulseaudio,
+#backlight,
+#custom-display,
+#network,
+#bluetooth,
+#battery,
+#tray,
+#custom-power {
+    padding: 0 7px;
+}
+
+#mode {
+    color: #d5a55b;
+}
+
+#clock {
+    color: #e3e7e8;
+    font-weight: 500;
+}
+
+#network.disconnected,
+#pulseaudio.muted,
+#battery.warning {
+    color: #d5a55b;
+}
+
+#battery.critical:not(.charging) {
+    color: #c96f7b;
+}
+
+#idle_inhibitor.activated {
+    color: #8faf9f;
+}
+
+#custom-power {
+    color: #8faf9f;
+    padding-right: 12px;
+}
+
+tooltip {
+    background: #20242a;
+    color: #e3e7e8;
+    border: 1px solid #343a40;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: #e3e7e8;
+    padding: 3px;
+}

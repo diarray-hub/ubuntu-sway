@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+desktop=
+if command -v xdg-settings >/dev/null 2>&1; then
+    desktop=$(xdg-settings get default-web-browser 2>/dev/null || true)
+fi
+
+if [[ -n $desktop ]] && command -v gtk-launch >/dev/null 2>&1; then
+    if gtk-launch "$desktop"; then
+        exit 0
+    fi
+fi
+
+if command -v sensible-browser >/dev/null 2>&1; then
+    exec sensible-browser
+fi
+
+printf 'No default web browser is configured.\n' >&2
+exit 1

@@ -1,0 +1,61 @@
+# Compositor and session
+sway
+swaybg
+swayidle
+swaylock
+
+# Bar, launcher, terminal, and notifications
+waybar
+fuzzel
+foot
+mako-notifier
+libnotify-bin
+
+# Network, Bluetooth, audio, brightness, and media
+network-manager-gnome
+blueman
+pavucontrol
+pipewire-pulse
+wireplumber
+brightnessctl
+acl
+playerctl
+
+# Clipboard and screenshots
+wl-clipboard
+cliphist
+grim
+slurp
+
+# Authentication and desktop portals
+mate-polkit
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
+dbus-user-session
+
+# File management and removable media
+thunar
+thunar-archive-plugin
+thunar-volman
+tumbler
+file-roller
+gvfs
+gvfs-backends
+udisks2
+
+# External display management
+wdisplays
+kanshi
+
+# Wayland integration and standard desktop utilities
+qtwayland5
+qt6-wayland
+xdg-user-dirs
+xdg-utils
+
+# Fonts and icons used by the baseline UI
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-font-awesome
+adwaita-icon-theme

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+choice=$(printf '%s\n' \
+    'Lock' \
+    'Logout' \
+    'Suspend' \
+    'Reboot' \
+    'Power off' \
+    | fuzzel --dmenu --prompt='Power: ') || exit 0
+
+case "$choice" in
+    Lock) "$HOME/.config/sway/scripts/lock" ;;
+    Logout) swaymsg exit ;;
+    Suspend) systemctl suspend ;;
+    Reboot) systemctl reboot ;;
+    'Power off') systemctl poweroff ;;
+esac

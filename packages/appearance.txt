@@ -1,0 +1,4 @@
+# Typography and icons for the optional Graphite & Sage appearance layer
+fonts-inter
+fonts-jetbrains-mono
+papirus-icon-theme

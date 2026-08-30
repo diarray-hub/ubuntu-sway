@@ -1,0 +1,11 @@
+[Unit]
+Description=Rotate the Ubuntu Rebuild wallpaper every hour
+
+[Timer]
+OnActiveSec=1h
+OnUnitActiveSec=1h
+AccuracySec=1min
+Unit=ubuntu-rebuild-wallpaper-rotation.service
+
+[Install]
+WantedBy=timers.target
