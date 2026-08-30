@@ -1,3 +1,3 @@
-# Codex workspace metadata is local to the machine, not part of the rebuild.
+# Codex workspace metadata (if existant) is local to the machine, not part of the rebuild.
 /.agents/
 /.codex/

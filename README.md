@@ -121,8 +121,8 @@ The configuration deliberately follows familiar i3 conventions.
 | `Super+d` | Open Fuzzel |
 | `Super+b` | Open the system's default web browser |
 | `Super+Shift+q` | Close focused window |
-| `Super+h/j/k/l` or arrows | Move focus |
-| `Super+Shift+h/j/k/l` or arrows | Move window |
+| `Super+i/j/k/l` or arrows | Move focus |
+| `Super+Shift+i/j/k/l` or arrows | Move window |
 | `Super+1` … `Super+0` | Switch workspace 1 … 10 (physical number row on AZERTY too) |
 | `Super+Shift+1` … `Super+Shift+0` | Move window to workspace (physical number row) |
 | `Super+Shift+v` | Clipboard history |
@@ -130,8 +130,8 @@ The configuration deliberately follows familiar i3 conventions.
 | `Super+Print` | Capture all outputs |
 | `Super+Shift+e` | Lock/logout/power menu |
 | `Super+Shift+c` | Reload Sway configuration |
-| `Super+Shift+-` | Move the focused window to the scratchpad |
-| `Super+-` | Show or hide a scratchpad window |
+| `Super+Shift+/_` | Move the focused window to the scratchpad |
+| `Super+/_` | Show or hide a scratchpad window |
 
 On French AZERTY, the scratchpad shortcuts use the physical `)`/`°` key
 immediately to the right of `0`; it is the `-`/`_` key on QWERTY.
