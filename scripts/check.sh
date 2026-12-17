@@ -34,18 +34,23 @@ if command -v foot >/dev/null 2>&1; then
         || report_failure 'Foot rejected the configuration'
 fi
 
+
 if command -v fuzzel >/dev/null 2>&1; then
     printf 'Checking Fuzzel configuration...\n'
-    fuzzel_errors=$(printf '' | fuzzel \
-        --config="$repo_dir/config/fuzzel/fuzzel.ini" \
-        --dmenu --no-run-if-empty --log-level=error 2>&1 || true)
-    if [[ -n $fuzzel_errors ]]; then
-        printf '%s\n' "$fuzzel_errors" >&2
-        report_failure 'Fuzzel rejected the configuration'
+    if [[ -n ${SWAYSOCK:-} ]]; then
+        fuzzel_errors=$(printf '' | fuzzel \
+            --config="$repo_dir/config/fuzzel/fuzzel.ini" \
+            --dmenu --no-run-if-empty --log-level=error 2>&1 || true)
+        if [[ -n $fuzzel_errors ]]; then
+            printf '%s\n' "$fuzzel_errors" >&2
+            report_failure 'Fuzzel rejected the configuration'
+        fi
+    else
+        printf 'SKIP: No active Sway session; Fuzzel runtime validation is deferred.\n'
     fi
 fi
-
 printf 'Checking package availability...\n'
+
 for manifest in "$repo_dir/packages/sway.txt" "$repo_dir/packages/appearance.txt"; do
     while read -r package; do
         apt-cache show "$package" >/dev/null 2>&1 \
